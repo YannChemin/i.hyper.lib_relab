@@ -30,6 +30,30 @@ downloaded archive. **input_dir** must point at the root of that download
 (e.g. `~/DBDATA/RelabDatabase2025Dec31`), containing its `catalogues/` and
 `data/` subdirectories as distributed.
 
+### Downloading the data
+
+1. Go to the RELAB Spectral Database page:
+   [https://sites.brown.edu/relab/relab-spectral-database/](https://sites.brown.edu/relab/relab-spectral-database/)
+   (Reflectance Experiment Laboratory, Department of Earth, Environmental
+   and Planetary Sciences, Brown University, run for NASA's Keck/RELAB
+   program).
+2. The page offers the two catalogue files (`Sample_Catalogue` /
+   `Spectra_Catalogue`, needed to look up individual spectra by sample)
+   and, per this module's own `ReadMeFirst.txt`, "a compressed zip file
+   containing all the catalogues and data" as a single combined download
+   -- that single zip is the simplest option and is what this harvester
+   expects.
+3. Extract the zip into a directory of your choice, e.g.
+   `~/DBDATA/RelabDatabase<date>/` -- it unpacks directly into
+   `catalogues/` (the TSV catalogue files) and `data/` (one `.asc`/`.txt`
+   pair per spectrum, bucketed into `data/<pi_code>/<sample_id
+   prefix>/`) as siblings. This extracted root is what **input_dir** must
+   point at.
+4. The full archive is several GB (34,564 spectra in the 2025-12-31
+   release used to build and verify this harvester); ingestion reads only
+   the `.asc` files (not the equivalent `.txt` files, which carry the same
+   data in a different unit/format) plus the small catalogue TSVs.
+
 ### Why this needed its own parser (not shared with the other two)
 
 RELAB's on-disk layout was studied via the reference parser in
